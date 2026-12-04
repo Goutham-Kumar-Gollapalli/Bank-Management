@@ -1,13 +1,7 @@
-import React from 'react'
+import { Navigate } from 'react-router-dom'
 
-const AccountRegistration = () => {
-  return (
-    <div>
-        <form onSubmit={handleSubmit}>
-            <label htmlFor=""></label>
-        </form>
-    </div>
-  )
+function AccountRegistration() {
+  return <Navigate to="/accounts" replace />
 }
 
 export default AccountRegistration

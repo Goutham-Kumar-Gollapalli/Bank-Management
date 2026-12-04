@@ -1,12 +1,18 @@
 package com.bank_management.demo.entity;
 
 import jakarta.persistence.*;
-import lombok.extern.apachecommons.CommonsLog;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
 public class Account {
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
@@ -20,7 +26,8 @@ public class Account {
     private AccountStatus status;
     private LocalDateTime createdDate;
 
-    @ManyToOne
-    @JoinColumn(name="customer_id",nullable = false)
+    @OneToOne
+    @JoinColumn(name="customer_id", nullable = false, unique = true)
+    @JsonIgnore
     private Customer customer;
 }
